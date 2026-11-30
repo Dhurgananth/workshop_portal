@@ -5,6 +5,12 @@ pip install -r requirements.txt
 python manage.py collectstatic --noinput
 python manage.py migrate
 
+#!/usr/bin/env bash
+set -o errexit
+
+pip install -r requirements.txt
+python manage.py collectstatic --noinput
+python manage.py migrate
 
 python manage.py shell <<'PY'
 import os
@@ -23,9 +29,7 @@ if username and email and password:
             email=email,
             password=password
         )
-        print("Admin user created successfully.")
+        print("Superuser created successfully")
     else:
-        print("Admin user already exists.")
-else:
-    print("Admin environment variables are missing.")
+        print("Superuser already exists")
 PY
