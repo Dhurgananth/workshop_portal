@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Workshop Portal{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h1>Department Workshop & Speaker Portal</h1>
+
+    <p>
+        Discover technical workshops, research colloquia
+        and seminars conducted by our department.
+    </p>
+
+    <a href="{% url 'workshop_list' %}" class="btn">
+        Explore Workshops
+    </a>
+
+</section>
+
+<h2>Upcoming Workshops</h2>
+
+<div class="grid">
+
+    {% for workshop in workshops %}
+
+        <div class="card">
+
+            <h3>{{ workshop.title }}</h3>
+
+            <p>Speaker: {{ workshop.speaker_name }}</p>
+
+            <p>Date: {{ workshop.session_date }}</p>
+
+            <a href="{% url 'workshop_detail' workshop.pk %}">
+                View Details
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>No upcoming workshops available.</p>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

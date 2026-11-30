@@ -1,0 +1,26 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Workshop Proposal{% endblock %}
+
+{% block content %}
+
+<div class="form">
+
+    <h1>Submit Workshop Proposal</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="btn">
+            Submit Proposal
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

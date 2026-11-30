@@ -1,0 +1,78 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Workshop Portal{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="{% url 'home' %}" class="logo">
+        Workshop Portal
+    </a>
+
+    <div class="nav-links">
+
+        <a href="{% url 'home' %}">Home</a>
+
+        <a href="{% url 'workshop_list' %}">Workshops</a>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'workshop_create' %}">Create Workshop</a>
+
+            <a href="{% url 'proposal_create' %}">Submit Proposal</a>
+
+            <a href="{% url 'profile' %}">Profile</a>
+
+            {% if user.is_staff %}
+                <a href="{% url 'proposal_list' %}">Proposals</a>
+            {% endif %}
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'signup' %}">Signup</a>
+
+            <a href="{% url 'login' %}">Login</a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+<div class="messages">
+
+    {% for message in messages %}
+        <p class="message">{{ message }}</p>
+    {% endfor %}
+
+</div>
+
+<main class="container">
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+<footer>
+    <p>Department of Computer Science | Workshop Portal</p>
+</footer>
+
+</body>
+</html>
